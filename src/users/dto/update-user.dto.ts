@@ -7,9 +7,9 @@ export class UpdateUserDto {
     example: 'Джон'
   })
   @IsOptional()
-  @IsString()
-  @MinLength(1, { message: 'Name must not be empty' })
-  @MaxLength(100, { message: 'Name must not exceed 100 characters' })
+  @IsString({ message: 'Имя должно быть строкой' })
+  @MinLength(1, { message: 'Имя не должно быть пустым' })
+  @MaxLength(100, { message: 'Имя не должно превышать 100 символов' })
   name?: string;
 
   @ApiProperty({
@@ -17,6 +17,6 @@ export class UpdateUserDto {
     example: 'john@example.com'
   })
   @IsOptional()
-  @IsEmail({}, { message: 'Invalid email format' })
+  @IsEmail({}, { message: 'Неправильный формат email' })
   email?: string;
 }

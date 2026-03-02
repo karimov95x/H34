@@ -7,8 +7,8 @@ export class UpdateBoardDto {
     example: 'Проект A'
   })
   @IsOptional()
-  @IsString()
-  @MinLength(1, { message: 'Title must not be empty' })
-  @MaxLength(100, { message: 'Title must not exceed 100 characters' })
+  @IsString({ message: 'Название доски должно быть строкой' })
+  @MinLength(1, { message: 'Название доски не должно быть пустым' })
+  @MaxLength(100, { message: 'Название доски не должно превышать 100 символов' })
   title?: string;
 }

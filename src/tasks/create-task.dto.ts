@@ -12,10 +12,10 @@ export class CreateTaskDto {
     description: 'Название задачи',
     example: 'Оптимизировать код'
   })
-  @IsNotEmpty({ message: 'Title is required' })
-  @IsString()
-  @MinLength(1, { message: 'Title must not be empty' })
-  @MaxLength(200, { message: 'Title must not exceed 200 characters' })
+  @IsNotEmpty({ message: 'Название задачи не должно быть пустым' })
+  @IsString({ message: 'Название задачи должно быть строкой' })
+  @MinLength(1, { message: 'Название задачи не должно быть пустым' })
+  @MaxLength(200, { message: 'Название задачи не должно превышать 200 символов' })
   title: string;
 
   @ApiProperty({
@@ -23,8 +23,8 @@ export class CreateTaskDto {
     example: 'Оптимизировать код для повышения производительности'
   })
   @IsOptional()
-  @IsString()
-  @MaxLength(1000, { message: 'Description must not exceed 1000 characters' })
+  @IsString({ message: 'Описание задачи должно быть строкой' })
+  @MaxLength(1000, { message: 'Описание задачи не должно превышать 1000 символов' })
   description?: string;
 
   @ApiProperty({
@@ -33,22 +33,22 @@ export class CreateTaskDto {
     enum: TaskStatus
   })
   @IsOptional()
-  @IsEnum(TaskStatus, { message: 'Invalid status' })
+  @IsEnum(TaskStatus, { message: 'Неправильный статус' })
   status?: TaskStatus = TaskStatus.todo;
 
   @ApiProperty({
     description: 'ID доски, к которой относится задача',
     example: 1
   })
-  @IsNotEmpty({ message: 'boardId is required' })
-  @IsNumber()
+  @IsNotEmpty({ message: 'ID доски не должен быть пустым' })
+  @IsNumber({}, { message: 'ID доски должен быть числом' })
   boardId: number;
 
   @ApiProperty({
     description: 'ID пользователя, к которому относится задача',
     example: 1
   })
-  @IsNotEmpty({ message: 'userId is required' })
-  @IsNumber()
+  @IsNotEmpty({ message: 'ID пользователя не должен быть пустым' })
+  @IsNumber({}, { message: 'ID пользователя должен быть числом' })
   userId: number;
 }
